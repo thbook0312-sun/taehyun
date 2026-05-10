@@ -1,0 +1,314 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .port { font-family: 'DM Sans', sans-serif; color: var(--color-text-primary); }
+
+  /* ── 히어로 ── */
+  .hero {
+    background: linear-gradient(135deg, #1a2744 0%, #243358 50%, #1e3a5f 100%);
+    padding: 3.5rem 3rem;
+    border-radius: var(--border-radius-lg);
+    margin-bottom: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 20%;
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+    pointer-events: none;
+  }
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 1rem;
+  }
+  .hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 56px;
+    line-height: 1.05;
+    color: #fff;
+    margin-bottom: 1rem;
+  }
+  .hero-name em { font-style: italic; color: rgba(255,255,255,0.6); }
+  .hero-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .badge {
+    font-size: 11px; padding: 4px 11px;
+    border-radius: 99px;
+    border: 0.5px solid rgba(255,255,255,0.25);
+    color: rgba(255,255,255,0.75);
+    font-weight: 300;
+    backdrop-filter: blur(4px);
+  }
+
+  /* ── 섹션 ── */
+  .section { margin-bottom: 3rem; }
+  .section-header { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.5rem; }
+  .section-title { font-family: 'DM Serif Display', serif; font-size: 22px; font-weight: 400; }
+  .section-line { flex: 1; height: 0.5px; background: var(--color-border-tertiary); }
+  .section-num { font-size: 11px; color: var(--color-text-tertiary); letter-spacing: 0.08em; }
+
+  /* ── 프로젝트 그리드 ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+  }
+  .proj-card {
+    background: var(--color-background-primary);
+    padding: 1.5rem;
+    border-right: 0.5px solid var(--color-border-tertiary);
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+    display: flex; flex-direction: column; gap: 0.75rem;
+    transition: background 0.15s;
+    position: relative;
+  }
+  .proj-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+  }
+  .proj-card.blue::before { background: #3b6fd4; }
+  .proj-card.teal::before { background: #2a9d8f; }
+  .proj-card.amber::before { background: #e9a03b; }
+  .proj-card.violet::before { background: #7c5cbf; }
+  .proj-card:nth-child(2n) { border-right: none; }
+  .proj-card:nth-last-child(-n+2) { border-bottom: none; }
+  .proj-card:hover { background: var(--color-background-secondary); }
+
+  .proj-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: var(--border-radius-md);
+    width: fit-content;
+  }
+  .proj-tag.blue  { color: #3b6fd4; background: rgba(59,111,212,0.1); }
+  .proj-tag.teal  { color: #2a9d8f; background: rgba(42,157,143,0.1); }
+  .proj-tag.amber { color: #d4851c; background: rgba(212,133,28,0.1); }
+  .proj-tag.violet{ color: #7c5cbf; background: rgba(124,92,191,0.1); }
+
+  .proj-title { font-family: 'DM Serif Display', serif; font-size: 17px; font-weight: 400; line-height: 1.3; }
+  .proj-desc { font-size: 13px; color: var(--color-text-secondary); font-weight: 300; line-height: 1.6; flex: 1; }
+  .proj-meta { font-size: 11px; color: var(--color-text-tertiary); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .proj-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--color-border-secondary); display: inline-block; }
+
+  /* ── 데이터 박스 ── */
+  .data-box { border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); overflow: hidden; margin-bottom: 1rem; }
+  .data-header { padding: 1.25rem 1.5rem; border-bottom: 0.5px solid var(--color-border-tertiary); display: flex; align-items: center; gap: 12px; }
+  .data-icon { width: 40px; height: 40px; border-radius: var(--border-radius-md); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .data-icon.blue  { background: rgba(59,111,212,0.12); color: #3b6fd4; }
+  .data-icon.teal  { background: rgba(42,157,143,0.12); color: #2a9d8f; }
+  .data-icon.amber { background: rgba(212,133,28,0.12);  color: #d4851c; }
+  .data-body { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+  .data-col { padding: 1.25rem 1.5rem; border-right: 0.5px solid var(--color-border-tertiary); }
+  .data-col:last-child { border-right: none; }
+  .data-col-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-text-tertiary); margin-bottom: 0.75rem; }
+  .data-val { font-family: 'DM Serif Display', serif; font-size: 22px; line-height: 1.1; margin-bottom: 4px; }
+  .data-val-label { font-size: 12px; color: var(--color-text-tertiary); font-weight: 300; }
+  .data-val-row { margin-bottom: 10px; }
+
+  /* ── 역량 ── */
+  .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .skill-card { border-radius: var(--border-radius-md); padding: 1.25rem; }
+  .skill-card.blue  { background: rgba(59,111,212,0.07);  border: 0.5px solid rgba(59,111,212,0.2); }
+  .skill-card.teal  { background: rgba(42,157,143,0.07);  border: 0.5px solid rgba(42,157,143,0.2); }
+  .skill-card.amber { background: rgba(212,133,28,0.07);   border: 0.5px solid rgba(212,133,28,0.2); }
+  .skill-card.violet{ background: rgba(124,92,191,0.07); border: 0.5px solid rgba(124,92,191,0.2); }
+  .skill-cat { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.75rem; font-weight: 500; }
+  .skill-card.blue   .skill-cat { color: #3b6fd4; }
+  .skill-card.teal   .skill-cat { color: #2a9d8f; }
+  .skill-card.amber  .skill-cat { color: #d4851c; }
+  .skill-card.violet .skill-cat { color: #7c5cbf; }
+  .skill-items { display: flex; flex-direction: column; gap: 0.35rem; }
+  .skill-item { font-size: 13px; color: var(--color-text-secondary); font-weight: 300; display: flex; align-items: center; gap: 8px; }
+  .skill-item::before { content: ''; width: 4px; height: 4px; border-radius: 50%; flex-shrink: 0; }
+  .skill-card.blue   .skill-item::before { background: #3b6fd4; }
+  .skill-card.teal   .skill-item::before { background: #2a9d8f; }
+  .skill-card.amber  .skill-item::before { background: #d4851c; }
+  .skill-card.violet .skill-item::before { background: #7c5cbf; }
+
+  /* ── 연락처 ── */
+  .contact-row {
+    display: grid; grid-template-columns: repeat(4,1fr);
+    gap: 12px;
+  }
+  .contact-item {
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--border-radius-md);
+    background: var(--color-background-secondary);
+    border: 0.5px solid var(--color-border-tertiary);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .contact-icon { font-size: 20px; color: #3b6fd4; }
+  .contact-info { display: flex; flex-direction: column; gap: 2px; }
+  .contact-label { font-size: 11px; color: var(--color-text-tertiary); }
+  .contact-val { font-size: 13px; color: var(--color-text-primary); font-weight: 400; }
+</style>
+
+<div class="port">
+
+  <!-- 히어로 -->
+  <div class="hero">
+    <p class="hero-label">한양대학교 ERICA · 기계공학과 · 포트폴리오 2024–2025</p>
+    <h1 class="hero-name">김태현<br><em>Taehyun Kim</em></h1>
+    <p class="hero-sub">학번 2023066444 · 경기도 안산시</p>
+    <div class="badge-row">
+      <span class="badge">재료역학</span>
+      <span class="badge">기계설계</span>
+      <span class="badge">인장시험</span>
+      <span class="badge">CAD</span>
+      <span class="badge">고체역학</span>
+      <span class="badge">CFD / ANSYS</span>
+      <span class="badge">Python / Pandas</span>
+      <span class="badge">데이터 분석</span>
+      <span class="badge">시각화</span>
+    </div>
+  </div>
+
+  <!-- 프로젝트 -->
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title">프로젝트</h2>
+      <div class="section-line"></div>
+      <span class="section-num">01</span>
+    </div>
+    <div class="projects-grid">
+      <div class="proj-card blue">
+        <span class="proj-tag blue">설계 제작</span>
+        <h3 class="proj-title">회전식 우산 빗물 제거기</h3>
+        <p class="proj-desc">기어와 원심력을 활용해 버튼 하나로 우산 빗물을 자동 제거하는 저비용 장치 설계 및 제작. 기존 제품(29–240만원) 대비 대폭 저렴하게 구현.</p>
+        <div class="proj-meta"><span>기계공학입문설계 4조</span><span class="proj-dot"></span><span>2024. 06</span><span class="proj-dot"></span><span>6인 팀</span></div>
+      </div>
+      <div class="proj-card blue">
+        <span class="proj-tag blue">실험 분석</span>
+        <h3 class="proj-title">인장시험 재료 특성 분석</h3>
+        <p class="proj-desc">봉형·판형 시편에 대한 응력-변형률 실험 수행. 항복강도·인장강도·연신율 측정 및 cup & cone 파단 형상 분석. Young's Modulus 약 200 GPa 도출.</p>
+        <div class="proj-meta"><span>기계제작공정 1조</span><span class="proj-dot"></span><span>2025</span><span class="proj-dot"></span><span>개인 레포트</span></div>
+      </div>
+      <div class="proj-card teal">
+        <span class="proj-tag teal">CFD 시뮬레이션</span>
+        <h3 class="proj-title">디스크 휠 vs 스포크 휠 유동 분석</h3>
+        <p class="proj-desc">ANSYS Fluent로 자전거 휠 2종을 직접 설계·시뮬레이션. k-omega SST 모델 및 MRF 회전 유동 적용. Velocity, Vorticity, Static Pressure 비교 분석.</p>
+        <div class="proj-meta"><span>기계제작공정</span><span class="proj-dot"></span><span>2025</span><span class="proj-dot"></span><span>ANSYS 2025 R1</span></div>
+      </div>
+      <div class="proj-card amber">
+        <span class="proj-tag amber">빅데이터 분석</span>
+        <h3 class="proj-title">Python 빅데이터 분석 실습</h3>
+        <p class="proj-desc">Google Colab 환경에서 pandas·numpy·seaborn을 활용한 데이터 전처리·시각화. 파생변수 생성, 결측치·이상치 처리, 복지패널 기반 성별·직업별 월급 분석.</p>
+        <div class="proj-meta"><span>빅데이터 분석</span><span class="proj-dot"></span><span>2025</span><span class="proj-dot"></span><span>9–13주차</span></div>
+      </div>
+      <div class="proj-card violet">
+        <span class="proj-tag violet">팀 학습</span>
+        <h3 class="proj-title">고체역학 IC-PBL 팀 활동</h3>
+        <p class="proj-desc">구조설계팀 신입사원 교육 시나리오 기반 PBL. Bending 처짐 및 Torsion 회전각 분석. 팀원 협력을 통한 개념 심화 학습.</p>
+        <div class="proj-meta"><span>IC-PBL 3조</span><span class="proj-dot"></span><span>2024. 09</span><span class="proj-dot"></span><span>6인 팀</span></div>
+      </div>
+      <div class="proj-card violet">
+        <span class="proj-tag violet">CAD</span>
+        <h3 class="proj-title">기계제작공정 CAD 모델링</h3>
+        <p class="proj-desc">기계제작공정 수업 연계 CAD 설계 작업. 3D 형상 모델링을 통해 제조 가능성을 검토하고 설계 의도를 시각화.</p>
+        <div class="proj-meta"><span>기계제작공정 2조</span><span class="proj-dot"></span><span>2025</span><span class="proj-dot"></span><span>팀 협업</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 주요 결과 -->
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title">주요 실험·분석 결과</h2>
+      <div class="section-line"></div>
+      <span class="section-num">02</span>
+    </div>
+
+    <div class="data-box">
+      <div class="data-header">
+        <div class="data-icon blue"><i class="ti ti-chart-line"></i></div>
+        <div><p style="font-size:14px;font-weight:500;">인장시험 데이터 요약</p><p style="font-size:12px;color:var(--color-text-tertiary);margin-top:2px;">봉형 시편 · 판형 시편 (연성 금속)</p></div>
+      </div>
+      <div class="data-body">
+        <div class="data-col"><p class="data-col-title">탄성계수 (Young's Modulus)</p><div class="data-val-row"><p class="data-val">199.6 GPa</p><p class="data-val-label">봉형 시편</p></div><div class="data-val-row"><p class="data-val">198.5 GPa</p><p class="data-val-label">판형 시편</p></div></div>
+        <div class="data-col"><p class="data-col-title">인장강도 (UTS)</p><div class="data-val-row"><p class="data-val">77.87 N/㎟</p><p class="data-val-label">봉형 — Necking 시점</p></div><div class="data-val-row"><p class="data-val">126.4 N/㎟</p><p class="data-val-label">판형 — Necking 시점</p></div></div>
+        <div class="data-col"><p class="data-col-title">항복점 (0.002 offset)</p><div class="data-val-row"><p class="data-val">67.12 N/㎟</p><p class="data-val-label">봉형 시편</p></div><div class="data-val-row"><p class="data-val">82.6 N/㎟</p><p class="data-val-label">판형 시편</p></div></div>
+      </div>
+    </div>
+
+    <div class="data-box">
+      <div class="data-header">
+        <div class="data-icon teal"><i class="ti ti-wind"></i></div>
+        <div><p style="font-size:14px;font-weight:500;">CFD 분석 요약 — ANSYS Fluent</p><p style="font-size:12px;color:var(--color-text-tertiary);margin-top:2px;">외경 0.7 m · 300 rpm · 유입속도 11 m/s · k-omega SST</p></div>
+      </div>
+      <div class="data-body">
+        <div class="data-col"><p class="data-col-title">Mesh 품질 (Skewness 평균)</p><div class="data-val-row"><p class="data-val">0.205</p><p class="data-val-label">디스크 휠 (751,627 elements)</p></div><div class="data-val-row"><p class="data-val">0.200</p><p class="data-val-label">스포크 휠 (723,512 elements)</p></div></div>
+        <div class="data-col"><p class="data-col-title">유동 특성 차이</p><div class="data-val-row"><p class="data-val" style="font-size:16px;">테두리 집중</p><p class="data-val-label">디스크 — 균일한 vorticity, 우회 유동</p></div><div class="data-val-row"><p class="data-val" style="font-size:16px;">내부 투과</p><p class="data-val-label">스포크 — 복잡한 난류, 스포크 간 유동</p></div></div>
+        <div class="data-col"><p class="data-col-title">적용 환경 결론</p><div class="data-val-row"><p class="data-val" style="font-size:16px;">실내 트랙</p><p class="data-val-label">디스크 휠 — 측풍 없는 고속 주행</p></div><div class="data-val-row"><p class="data-val" style="font-size:16px;">일반 도로</p><p class="data-val-label">스포크 휠 — 투과성 높아 외부 적합</p></div></div>
+      </div>
+    </div>
+
+    <div class="data-box">
+      <div class="data-header">
+        <div class="data-icon amber"><i class="ti ti-database"></i></div>
+        <div><p style="font-size:14px;font-weight:500;">빅데이터 분석 — 복지패널 데이터 (2019)</p><p style="font-size:12px;color:var(--color-text-tertiary);margin-top:2px;">Python · pandas · seaborn · Google Colab · n = 14,418명</p></div>
+      </div>
+      <div class="data-body">
+        <div class="data-col"><p class="data-col-title">성별 월급 평균</p><div class="data-val-row"><p class="data-val">349만원</p><p class="data-val-label">남성 (male) 평균 월급</p></div><div class="data-val-row"><p class="data-val">186만원</p><p class="data-val-label">여성 (female) 평균 월급</p></div></div>
+        <div class="data-col"><p class="data-col-title">고임금 직업 (top 3)</p><div class="data-val-row"><p class="data-val" style="font-size:15px;">의료 진료 전문가</p><p class="data-val-label">약 800만원 수준</p></div><div class="data-val-row"><p class="data-val" style="font-size:15px;">법률 전문가</p><p class="data-val-label">약 780만원 수준</p></div></div>
+        <div class="data-col"><p class="data-col-title">주요 분석 기법</p><div class="data-val-row"><p class="data-val" style="font-size:15px;">groupby / agg</p><p class="data-val-label">집단별 요약 통계량 추출</p></div><div class="data-val-row"><p class="data-val" style="font-size:15px;">IQR 이상치 처리</p><p class="data-val-label">Boxplot 기반 극단치 제거</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 역량 -->
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title">역량</h2>
+      <div class="section-line"></div>
+      <span class="section-num">03</span>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card blue"><p class="skill-cat">실험 · 분석</p><div class="skill-items"><span class="skill-item">인장시험 / 응력 분석</span><span class="skill-item">응력-변형률 곡선 해석</span><span class="skill-item">파단 형상 분석</span><span class="skill-item">버니어 캘리퍼스 측정</span></div></div>
+      <div class="skill-card teal"><p class="skill-cat">시뮬레이션</p><div class="skill-items"><span class="skill-item">ANSYS Fluent CFD</span><span class="skill-item">k-omega SST 난류 모델</span><span class="skill-item">MRF 회전 유동 설정</span><span class="skill-item">Mesh 품질 관리</span></div></div>
+      <div class="skill-card amber"><p class="skill-cat">데이터 분석</p><div class="skill-items"><span class="skill-item">Python / pandas / numpy</span><span class="skill-item">seaborn 시각화</span><span class="skill-item">결측치·이상치 처리</span><span class="skill-item">groupby / merge / concat</span></div></div>
+      <div class="skill-card violet"><p class="skill-cat">설계 · 제작</p><div class="skill-items"><span class="skill-item">CAD 3D 모델링</span><span class="skill-item">공리적 설계 (FR/DP)</span><span class="skill-item">기계 구조물 제작</span><span class="skill-item">팀 협업 / PBL</span></div></div>
+    </div>
+  </div>
+
+  <!-- 연락처 -->
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title">연락처</h2>
+      <div class="section-line"></div>
+      <span class="section-num">04</span>
+    </div>
+    <div class="contact-row">
+      <div class="contact-item"><i class="ti ti-school contact-icon"></i><div class="contact-info"><span class="contact-label">소속</span><span class="contact-val">한양대학교 ERICA</span></div></div>
+      <div class="contact-item"><i class="ti ti-id-badge contact-icon"></i><div class="contact-info"><span class="contact-label">학번</span><span class="contact-val">2023066444</span></div></div>
+      <div class="contact-item"><i class="ti ti-map-pin contact-icon"></i><div class="contact-info"><span class="contact-label">위치</span><span class="contact-val">경기도 안산시</span></div></div>
+      <div class="contact-item"><i class="ti ti-settings contact-icon"></i><div class="contact-info"><span class="contact-label">전공</span><span class="contact-val">기계공학과</span></div></div>
+    </div>
+  </div>
+</div>
